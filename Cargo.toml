@@ -1,0 +1,29 @@
+[package]
+name = "bifromq-tenon-sql-sink-plugin"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99.0"
+publish = false
+
+[package.metadata.tenon]
+display-name = "SQL Sink"
+description = "Execute named SQL statements in buffered transactions on PostgreSQL, MySQL, MariaDB or SQLite."
+program-name = "io.github.gujiawei-edinburgh.tenon.sql-sink"
+interface = "sink"
+
+[dependencies]
+tenon-plugin-sdk = { git = "https://github.com/apache/incubator-bifromq-tenon.git", rev = "044a09b0dbb397d2e2550f036d99a9f30bc4b320" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+sqlx = { version = "0.8.6", default-features = false, features = [
+    "runtime-tokio", "tls-rustls-ring-native-roots", "postgres", "mysql", "sqlite",
+    "json", "chrono", "uuid", "bigdecimal"
+] }
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time", "macros"] }
+
+[build-dependencies]
+prost-build = "=0.14.4"
+protoc-bin-vendored = "=3.2.0"
+
+[dev-dependencies]
+tempfile = "3"
